@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SecureBank - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #0f172a; color: #f8fafc; padding: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header h1 { color: #38bdf8; }
+        .logout { color: #ef4444; text-decoration: none; font-weight: 600; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: #1e293b; padding: 25px; border-radius: 12px; border: 1px solid #334155; }
+        
+        .balance h3 { font-weight: 300; color: #94a3b8; }
+        .balance h1 { font-size: 48px; color: #38bdf8; margin-top: 10px; }
+        
+        .action-form input {
+            width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px;
+            border: 1px solid #475569; background: #0f172a; color: #fff;
+        }
+        .btn-group { display: flex; gap: 10px; }
+        button {
+            flex: 1; padding: 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;
+        }
+        .btn-deposit { background: #22c55e; color: #fff; }
+        .btn-deposit:hover { background: #16a34a; }
+        .btn-withdraw { background: #ef4444; color: #fff; }
+        .btn-withdraw:hover { background: #dc2626; }
+        
+        .history { margin-top: 30px; }
+        .history h3 { margin-bottom: 15px; color: #94a3b8; }
+        ul { list-style: none; }
+        li {
+            background: #0f172a; padding: 15px; margin-bottom: 10px; border-radius: 8px;
+            border-left: 4px solid #38bdf8; font-family: monospace;
+        }
+        .flash { padding: 15px; margin-bottom: 20px; border-radius: 8px; text-align: center; }
+        .flash.error { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+        .flash.success { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome, {{ user['username'] }}</h1>
+            <a href="/logout" class="logout">Logout</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="grid">
+            <!-- Balance Card -->
+            <div class="card balance">
+                <h3>Total Balance</h3>
+                <h1>${{ "%.2f"|format(user['balance']) }}</h1>
+            </div>
+
+            <!-- Transaction Form -->
+            <div class="card">
+                <form method="POST" action="/transaction" class="action-form">
+                    <input type="number" step="0.01" name="amount" placeholder="Enter amount (e.g. 500)" required>
+                    <div class="btn-group">
+                        <button type="submit" name="action" value="deposit" class="btn-deposit">Deposit</button>
+                        <button type="submit" name="action" value="withdraw" class="btn-withdraw">Withdraw</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="card history">
+            <h3>🔒 Encrypted Transaction History</h3>
+            <ul>
+                {% for item in history %}
+                    <li>{{ item }}</li>
+                {% else %}
+                    <p style="color: #64748b;">No transactions yet.</p>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

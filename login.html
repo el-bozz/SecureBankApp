@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center; color: #f8fafc;
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px);
+            padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%; max-width: 400px; border: 1px solid #334155;
+        }
+        h2 { text-align: center; margin-bottom: 20px; color: #38bdf8; letter-spacing: 2px; }
+        .input-group { margin-bottom: 15px; }
+        input {
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569;
+            background: #0f172a; color: #fff; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.5); }
+        button {
+            width: 100%; padding: 12px; border-radius: 8px; border: none;
+            background: #38bdf8; color: #0f172a; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        button:hover { background: #0ea5e9; transform: translateY(-2px); }
+        .toggle-link { text-align: center; margin-top: 15px; font-size: 14px; }
+        .toggle-link a { color: #38bdf8; text-decoration: none; }
+        .flash { padding: 10px; margin-bottom: 15px; border-radius: 5px; text-align: center; font-size: 14px; }
+        .flash.error { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+        .flash.success { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid #22c55e; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🔒 SECURE BANK</h2>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if show_register %}
+            <form method="POST" action="/register">
+                <div class="input-group"><input type="text" name="username" placeholder="Create Username" required></div>
+                <div class="input-group"><input type="password" name="pin" placeholder="Create 4-Digit PIN" maxlength="4" required></div>
+                <button type="submit">Register Account</button>
+                <div class="toggle-link">Already have an account? <a href="/login">Login</a></div>
+            </form>
+        {% else %}
+            <form method="POST" action="/login">
+                <div class="input-group"><input type="text" name="username" placeholder="Username" required></div>
+                <div class="input-group"><input type="password" name="pin" placeholder="4-Digit PIN" maxlength="4" required></div>
+                <button type="submit">Login</button>
+                <div class="toggle-link">Need an account? <a href="/register">Register</a></div>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>
